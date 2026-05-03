@@ -5,10 +5,10 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "moduleResolution": "bundler",
     "noEmit": true,
+    "types": ["vite/client"],
     "paths": {
       "@roe/shared": ["../shared/src/index.ts"]
-    },
-    "types": ["vite/client"]
+    }
   },
   "include": ["src"]
 }

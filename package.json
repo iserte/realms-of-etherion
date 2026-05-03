@@ -14,7 +14,8 @@
   },
   "packageManager": "pnpm@10.33.2",
   "devDependencies": {
+    "concurrently": "^8.2.2",
     "turbo": "^2.9.7",
-    "concurrently": "^8.2.2"
+    "typescript": "^6.0.3"
   }
 }

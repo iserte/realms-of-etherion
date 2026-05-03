@@ -1,3 +1,4 @@
+import { DEFINES } from "@roe/shared";
 import Phaser from "phaser";
 
 export class BootScene extends Phaser.Scene {
@@ -6,6 +7,8 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload() {
+    this.loadFonts();
+
     // Progress bar
     const { width, height } = this.cameras.main;
 
@@ -138,5 +141,27 @@ export class BootScene extends Phaser.Scene {
     gfx.clear();
 
     gfx.destroy();
+  }
+
+  private loadFonts() {
+    this.load.setPath("assets/fonts");
+
+    this.load.bitmapFont(
+      DEFINES.FONT_BOLD,
+      `${DEFINES.FONT_BOLD}.png`,
+      `${DEFINES.FONT_BOLD}.xml`,
+    );
+
+    this.load.bitmapFont(
+      DEFINES.FONT_SQUARE,
+      `${DEFINES.FONT_SQUARE}.png`,
+      `${DEFINES.FONT_SQUARE}.xml`,
+    );
+
+    this.load.bitmapFont(
+      DEFINES.FONT_ROUNDED,
+      `${DEFINES.FONT_ROUNDED}.png`,
+      `${DEFINES.FONT_ROUNDED}.xml`,
+    );
   }
 }

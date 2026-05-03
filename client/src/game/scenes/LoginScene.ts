@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import Phaser from "phaser";
 import { GameBridge } from "../../bridge";
+import { DEFINES } from "@roe/shared";
 
 export class LoginScene extends Phaser.Scene {
   constructor() {
@@ -15,22 +16,26 @@ export class LoginScene extends Phaser.Scene {
 
     // Title
     this.add
-      .text(width / 2, height * 0.2, "REALMS OF ETHERION", {
-        fontFamily: "serif",
-        fontSize: "42px",
-        color: "#c8a44a",
-        stroke: "#3a2a00",
-        strokeThickness: 4,
-      })
-      .setOrigin(0.5);
+      .bitmapText(
+        width / 2,
+        height * 0.2,
+        DEFINES.FONT_BOLD,
+        "REALMS OF ETHERION",
+        42,
+      )
+      .setOrigin(0.5)
+      .setTint(0xc8a44a);
 
     this.add
-      .text(width / 2, height * 0.28, "MMORPG 2D — Etherion Studios", {
-        fontFamily: "monospace",
-        fontSize: "14px",
-        color: "#666688",
-      })
-      .setOrigin(0.5);
+      .bitmapText(
+        width / 2,
+        height * 0.28,
+        DEFINES.FONT_SQUARE,
+        "MMORPG 2D — Etherion Studios",
+        14,
+      )
+      .setOrigin(0.5)
+      .setTint(0x666688);
 
     // Name input (HTML DOM element — Vite serves these)
     const nameInput = this.add.dom(width / 2, height * 0.45).createFromHTML(`
@@ -57,15 +62,18 @@ export class LoginScene extends Phaser.Scene {
     };
 
     this.add
-      .text(width / 2, height * 0.56, "CHOOSE YOUR VOCATION", {
-        fontFamily: "monospace",
-        fontSize: "13px",
-        color: "#888899",
-      })
-      .setOrigin(0.5);
+      .bitmapText(
+        width / 2,
+        height * 0.56,
+        DEFINES.FONT_ROUNDED,
+        "CHOOSE YOUR VOCATION",
+        13,
+      )
+      .setOrigin(0.5)
+      .setTint(0x888899);
 
     const vocationButtons: Phaser.GameObjects.Rectangle[] = [];
-    const vocationLabels: Phaser.GameObjects.Text[] = [];
+    const vocationLabels: Phaser.GameObjects.BitmapText[] = [];
 
     vocations.forEach((voc, i) => {
       const bx = width / 2 - 180 + i * 120;
@@ -77,12 +85,9 @@ export class LoginScene extends Phaser.Scene {
         .setStrokeStyle(2, 0x333355);
 
       const label = this.add
-        .text(bx, by, voc.toUpperCase(), {
-          fontFamily: "monospace",
-          fontSize: "12px",
-          color: "#ccccdd",
-        })
-        .setOrigin(0.5);
+        .bitmapText(bx, by, DEFINES.FONT_ROUNDED, voc.toUpperCase(), 12)
+        .setOrigin(0.5)
+        .setTint(0xccccdd);
 
       btn.on("pointerover", () => btn.setAlpha(0.9));
       btn.on("pointerout", () => {
@@ -112,12 +117,15 @@ export class LoginScene extends Phaser.Scene {
       .setStrokeStyle(2, 0xffd700);
 
     this.add
-      .text(width / 2, height * 0.78, "ENTER ETHERION", {
-        fontFamily: "serif",
-        fontSize: "20px",
-        color: "#110a00",
-      })
-      .setOrigin(0.5);
+      .bitmapText(
+        width / 2,
+        height * 0.78,
+        DEFINES.FONT_SQUARE,
+        "ENTER ETHERION",
+        20,
+      )
+      .setOrigin(0.5)
+      .setTint(0x110a00);
 
     enterBtn.on("pointerover", () => enterBtn.setAlpha(1));
     enterBtn.on("pointerout", () => enterBtn.setAlpha(0.85));
@@ -135,18 +143,21 @@ export class LoginScene extends Phaser.Scene {
 
     // Status text
     const statusText = this.add
-      .text(width / 2, height * 0.88, "Connecting to Etherion...", {
-        fontFamily: "monospace",
-        fontSize: "12px",
-        color: "#556677",
-      })
-      .setOrigin(0.5);
+      .bitmapText(
+        width / 2,
+        height * 0.88,
+        DEFINES.FONT_ROUNDED,
+        "Connecting to Etherion...",
+        12,
+      )
+      .setOrigin(0.5)
+      .setTint(0x556677);
 
     GameBridge.on("game:connected", () => {
-      statusText.setText("✓ Connected to server").setColor("#44aa44");
+      statusText.setText("✓ Connected to server").setTint(0x44aa44);
     });
     GameBridge.on("game:disconnected", () => {
-      statusText.setText("✗ Disconnected — retrying...").setColor("#aa4444");
+      statusText.setText("✗ Disconnected — retrying...").setTint(0xaa4444);
     });
   }
 }

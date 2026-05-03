@@ -337,3 +337,13 @@ export const MARKETPLACE = {
   DURATION_FREE_H: 24,
   DURATION_PREMIUM_H: 48,
 } as const;
+
+// ============================================================
+// DEFINES
+// ============================================================
+
+export const DEFINES = {
+  FONT_BOLD: "thick_8x8",
+  FONT_SQUARE: "square_6x6",
+  FONT_ROUNDED: "round_6x6",
+} as const;

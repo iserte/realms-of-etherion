@@ -2,7 +2,7 @@
 import Phaser from "phaser";
 import { Network } from "../../NetworkManager";
 import { GameBridge } from "../../bridge";
-import { WORLD } from "@roe/shared";
+import { DEFINES, WORLD } from "@roe/shared";
 import type { Direction } from "@roe/shared";
 
 const TILE = WORLD.TILE_SIZE;
@@ -128,14 +128,9 @@ export class GameScene extends Phaser.Scene {
 
     // Name label
     this.add
-      .text(spawnPx, spawnPy - 38, this.playerName, {
-        fontFamily: "monospace",
-        fontSize: "11px",
-        color: "#ffffff",
-        stroke: "#000000",
-        strokeThickness: 3,
-      })
+      .bitmapText(spawnPx, spawnPy - 38, DEFINES.FONT_BOLD, this.playerName, 11)
       .setOrigin(0.5)
+      .setTint(0xffffff)
       .setDepth(6)
       .setName("local_player_name");
   }
