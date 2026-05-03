@@ -1,0 +1,20 @@
+{
+  "name": "realms-of-etherion",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter server dev\" \"pnpm --filter client dev\"",
+    "build": "pnpm --filter shared build && pnpm --filter server build && pnpm --filter client build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@10.33.2",
+  "devDependencies": {
+    "turbo": "^2.9.7",
+    "concurrently": "^8.2.2"
+  }
+}
